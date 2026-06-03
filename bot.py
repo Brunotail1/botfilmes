@@ -107,26 +107,7 @@ async def send_daily_movie() -> None:
     except Exception as e:
         logger.error(f"Erro ao enviar filme diário: {e}")
 
-@bot.tree.command(name="filme", description="Busca um filme aleatório com base no TMDB")
-async def slash_filme(interaction: discord.Interaction) -> None:
-    """Comando de barra (slash command) para exibir um filme sob demanda"""
-    # Defer indica ao Discord que o bot está processando (útil se a API demorar)
-    await interaction.response.defer()
-    
-    movie = get_random_movie()
-    
-    if not movie:
-        await interaction.followup.send("Desculpe, ocorreu um erro ao buscar o filme. A API do TMDB pode estar indisponível ou a chave não foi configurada.")
-        return
-        
-    embed = create_movie_embed(movie)
-    view = MovieView(movie.get('id'), movie.get('imdb_id'), movie.get('youtube_key'))
-    
-    # Envia a mensagem com o Embed e a View com os botões
-    message = await interaction.followup.send(embed=embed, view=view, wait=True)
-    
-    # Adiciona as reações à mensagem que acabou de ser enviada
-    await add_reactions(message)
+# O comando de barra /filme foi removido para que o bot funcione apenas automaticamente.
 
 async def handle_ping(request):
     """Rota simples para plataformas de hospedagem testarem se o bot está vivo"""
